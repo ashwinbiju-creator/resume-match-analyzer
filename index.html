@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare resume text with a job description and identify relevant skills and missing keywords.">
+  <title>Matchwise — Resume Match Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Matchwise home"><span class="brand-mark">M</span> matchwise</a>
+    <span class="top-note">A clearer way to tailor your resume</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span></span> CAREER TOOLKIT</div>
+      <h1>Make your resume<br><em>match the opportunity.</em></h1>
+      <p class="intro">Compare your resume with a job description, spot important skills, and make your next application more relevant.</p>
+    </section>
+
+    <section class="workspace" aria-label="Resume comparison">
+      <div class="panel">
+        <div class="panel-heading"><div><span class="step">01</span><h2>Your resume</h2></div><span class="hint">Paste plain text</span></div>
+        <textarea id="resume" placeholder="Paste your resume text here…&#10;&#10;Include your summary, experience, education and skills." spellcheck="false"></textarea>
+        <div class="field-foot"><span id="resume-count">0 characters</span><button class="text-button" id="clear-resume" type="button">Clear</button></div>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Job description</h2></div><span class="hint">Paste the role details</span></div>
+        <textarea id="job" placeholder="Paste the job description here…&#10;&#10;Include responsibilities, requirements and preferred skills." spellcheck="false"></textarea>
+        <div class="field-foot"><span id="job-count">0 characters</span><button class="text-button" id="clear-job" type="button">Clear</button></div>
+      </div>
+    </section>
+
+    <div class="action-row">
+      <p>Your text stays in this browser. Nothing is uploaded.</p>
+      <button id="analyze" class="primary-button" type="button">Analyze match <span>↗</span></button>
+    </div>
+
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="results-title"><div><div class="eyebrow">YOUR RESULTS</div><h2>Match overview</h2></div><button id="reset" class="text-button" type="button">Start over</button></div>
+      <div class="score-card">
+        <div class="score-ring" id="score-ring"><div><strong id="score">0%</strong><small>keyword overlap</small></div></div>
+        <div class="score-copy"><h3 id="result-heading">Your analysis is ready</h3><p id="result-summary"></p><small>This is a simple keyword-overlap estimate, not an ATS score or a prediction of hiring outcomes.</small></div>
+      </div>
+      <div class="keyword-grid">
+        <article class="keyword-card"><div class="keyword-head"><h3>Matched keywords</h3><span class="count good" id="matched-count">0</span></div><div id="matched" class="chips"><p class="empty">No matches yet.</p></div></article>
+        <article class="keyword-card"><div class="keyword-head"><h3>Potential gaps</h3><span class="count warn" id="missing-count">0</span></div><div id="missing" class="chips"><p class="empty">No gaps yet.</p></div></article>
+      </div>
+      <div class="tip-card"><span class="tip-icon">✦</span><div><h3>Make the next edit count</h3><p id="tip">Use relevant missing terms only when they accurately describe your skills and experience. Never add skills you do not have.</p></div></div>
+    </section>
+    <footer><span>matchwise</span><span>Built for thoughtful applications · Open source under MIT</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
